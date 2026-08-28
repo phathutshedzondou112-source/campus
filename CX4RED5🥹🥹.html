@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <title>ConnectPulse SA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #f59e0b;
+      --page: #f1f5f9;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #718096;
+      --border: #e2e8f0;
+      --soft: #f8fafc;
+      --shadow: 0 8px 26px rgba(15, 23, 42, .08);
+    }
+
+    body.dark {
+      --page: #000000;
+      --card: #121212;
+      --text: #f8fafc;
+      --muted: #a7b3c7;
+      --border: #27272a;
+      --soft: #18181b;
+      --shadow: 0 10px 30px rgba(0, 0, 0, .5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--page);
+      color: var(--text);
+      transition: background .25s, color .25s;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img, video {
+      max-width: 100%;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      padding: 10px 24px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 3px 15px rgba(15, 23, 42, .08);
+    }
+
+    .topbar-left, .topbar-right, .brand, .user-mini, .post-author, .person-info, .friend-info, .comment-author {
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar-left, .topbar-right {
+      gap: 12px;
+    }
+
+    .brand {
+      gap: 9px;
+      color: var(--primary);
+      font-size: 20px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .brand i {
+      font-size: 25px;
+    }
+
+    .circle-btn {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--soft);
+      color: var(--text);
+      transition: .2s;
+      flex-shrink: 0;
+    }
+
+    .circle-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .verified-badge {
+      color: var(--primary);
+      margin-left: 4px;
+      font-size: 12px;
+    }
+
+    .page-badge {
+      background: var(--warning);
+      color: #000;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 22px;
+      width: min(1180px, calc(100% - 30px));
+      margin: 22px auto 40px;
+      align-items: start;
+    }
+
+    .main-column {
+      min-width: 0;
+    }
+
+    .right-column {
+      position: sticky;
+      top: 90px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      margin-bottom: 16px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      width: 100%;
+    }
+
+    .right-column .card {
+      margin-bottom: 0;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 15px;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .card-title i {
+      color: var(--primary);
+    }
+
+    .small-text {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      margin: 7px 0;
+      padding: 12px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      background: var(--soft);
+      color: var(--text);
+      transition: .2s;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, .14);
+    }
+
+    .primary-btn, .secondary-btn, .danger-btn, .success-btn, .small-btn {
+      border: 0;
+      border-radius: 9px;
+      color: white;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .primary-btn, .secondary-btn, .danger-btn, .success-btn {
+      width: 100%;
+      min-height: 43px;
+      margin-top: 8px;
+      padding: 10px 14px;
+    }
+
+    .primary-btn { background: var(--primary); }
+    .primary-btn:hover { background: var(--primary-dark); }
+    .secondary-btn { background: #64748b; }
+    .danger-btn { background: var(--danger); }
+    .success-btn { background: var(--success); }
+
+    .small-btn {
+      width: auto;
+      min-height: 34px;
+      padding: 7px 11px;
+      background: #64748b;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .small-btn.primary { background: var(--primary); }
+    .small-btn.success { background: var(--success); }
+    .small-btn.danger { background: var(--danger); }
+
+    .auth-card {
+      width: min(100%, 480px);
+      margin: 45px auto;
+    }
+
+    .auth-logo {
+      margin-bottom: 20px;
+      color: var(--primary);
+      text-align: center;
+      font-size: 30px;
+      font-weight: 800;
+    }
+
+    .auth-logo i {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 45px;
+    }
+
+    .switch-auth {
+      margin-top: 15px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .switch-auth button {
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .dashboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 22px;
+      border-radius: 17px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .dashboard-header h1 {
+      margin-bottom: 6px;
+      font-size: 25px;
+    }
+
+    .dashboard-header p {
+      color: rgba(255, 255, 255, .83);
+      font-size: 13px;
+    }
+
+    .dashboard-header i {
+      font-size: 55px;
+      opacity: .8;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .stat-box {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--card);
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--primary);
+      font-size: 20px;
+    }
+
+    .stat-box span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .feed-post {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+
+    .post-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .post-user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .post-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .feed-media {
+      width: 100%;
+      max-height: 400px;
+      object-fit: contain;
+      border-radius: 10px;
+      margin: 10px 0;
+      background: #000;
+    }
+
+    .reel-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .reel-card {
+      width: 100%;
+      max-width: 400px;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--border);
+    }
+
+    .reel-video {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+    }
+
+    .reel-overlay {
+      position: absolute;
+      bottom: 20px;
+      left: 15px;
+      right: 15px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      background: linear-gradient(transparent, rgba(0,0,0,0.8));
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    .reel-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .reel-action-btn {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      color: white;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      backdrop-filter: blur(5px);
+    }
+
+    .friend-row, .request-row, .notification-row, .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .friend-info, .person-info {
+      gap: 9px;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .chat-box-modal {
+      position: fixed;
+      bottom: 0;
+      right: 20px;
+      width: 320px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px 12px 0 0;
+      box-shadow: var(--shadow);
+      z-index: 4000;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-header {
+      padding: 10px 14px;
+      background: var(--primary);
+      color: white;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 12px 12px 0 0;
+    }
+
+    .chat-body {
+      height: 220px;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .chat-msg {
+      max-width: 80%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    .chat-msg.me {
+      background: var(--primary-light);
+      color: var(--text);
+      align-self: flex-end;
+    }
+
+    .chat-msg.other {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+    }
+
+    .chat-footer {
+      display: flex;
+      padding: 8px;
+      border-top: 1px solid var(--border);
+      gap: 6px;
+    }
+
+    .chat-footer input {
+      margin: 0;
+      padding: 8px;
+    }
+
+    #sideMenu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 280px;
+      height: 100vh;
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      z-index: 3000;
+      padding: 20px;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+    }
+
+    #sideMenu.hidden {
+      transform: translateX(-100%);
+      display: block !important;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 5000;
+      max-width: 320px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      background: #172033;
+      color: white;
+      box-shadow: var(--shadow);
+      transform: translateY(150%);
+      transition: .3s;
+      font-size: 13px;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 800px) {
+      .layout {
+        display: flex;
+        flex-direction: column;
+        width: calc(100% - 14px);
+      }
+      .right-column {
+        position: static;
+        order: 2;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menuButton" class="circle-btn hidden" type="button" aria-label="Open navigation">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <div class="brand">
+        <i class="fas fa-globe"></i>
+        ConnectPulse SA
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button id="themeButton" class="circle-btn hidden" type="button" aria-label="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+      </button>
+
+      <button id="messageChatDrawerButton" class="circle-btn hidden" type="button" aria-label="Message Chats">
+        <i class="fas fa-comments"></i>
+      </button>
+    </div>
+  </header>
+
+  <main id="authView">
+    <section class="card auth-card">
+      <div class="auth-logo">
+        <i class="fas fa-globe"></i>
+        ConnectPulse SA
+      </div>
+
+      <div id="loginForm">
+        <h2 class="card-title">
+          <i class="fas fa-right-to-bracket"></i>
+          Account Login
+        </h2>
+
+        <input id="loginPhone" type="tel" placeholder="Phone number">
+        <input id="loginPassword" type="password" placeholder="Password">
+
+        <button id="loginButton" class="primary-btn" type="button">Login</button>
+
+        <p class="switch-auth">
+          Don't have an account?
+          <button id="showRegister" type="button">Create account</button>
+        </p>
+      </div>
+
+      <div id="registerForm" class="hidden">
+        <h2 class="card-title">
+          <i class="fas fa-user-plus"></i>
+          Create Public Account
+        </h2>
+
+        <input id="registerName" type="text" placeholder="Full name">
+        <input id="registerPhone" type="tel" placeholder="Phone number">
+        
+        <label class="small-text">Upload Profile Picture:</label>
+        <input id="registerAvatar" type="file" accept="image/*">
+
+        <input id="registerPassword" type="password" placeholder="Create password">
+
+        <button id="registerButton" class="primary-btn" type="button">Create Account</button>
+
+        <p class="switch-auth">
+          Already have an account?
+          <button id="showLogin" type="button">Login</button>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <main id="appView" class="layout hidden">
+    <section class="main-column">
+      <section id="dashboardSection">
+        <div class="dashboard-header">
+          <div>
+            <h1 id="welcomeText">Welcome</h1>
+            <p>Connect, share, and discover communities worldwide.</p>
+          </div>
+          <i class="fas fa-network-wired"></i>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+          <h2 class="card-title"><i class="fas fa-share-nodes"></i> Create Post</h2>
+          <textarea id="homePostText" placeholder="What's on your mind?"></textarea>
+          <label class="small-text">Attach Photo or Video:</label>
+          <input id="homePostMedia" type="file" accept="image/*,video/*">
+          <button id="publishHomePostBtn" class="primary-btn" type="button"><i class="fas fa-paper-plane"></i> Publish to Feed</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <strong id="statPosts">0</strong>
+            <span>Posts</span>
+          </div>
+          <div class="stat-box">
+            <strong id="statFollowers">0k</strong>
+            <span>Followers</span>
+          </div>
+          <div class="stat-box">
+            <strong id="statFriends">0</strong>
+            <span>Friends</span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+          <h2 class="card-title"><i class="fas fa-stream"></i> Global & Community Feed</h2>
+          <div id="homeFeedContainer"></div>
+        </div>
+      </section>
+
+      <section id="reelsSection" class="hidden">
+        <div class="card">
+          <h2 class="card-title"><i class="fas fa-clapperboard"></i> Upload Reel</h2>
+          <input id="reelVideoInput" type="file" accept="video/*">
+          <input id="reelCaptionInput" type="text" placeholder="Add reel caption...">
+          <button id="uploadReelBtn" class="primary-btn" type="button"><i class="fas fa-upload"></i> Post Reel</button>
+        </div>
+        <div class="card">
+          <h2 class="card-title"><i class="fas fa-video"></i> Explore Reels</h2>
+          <div id="reelsContainer" class="reel-container"></div>
+        </div>
+      </section>
+
+      <section id="adminSection" class="hidden">
+        <div class="card">
+          <h2 class="card-title"><i class="fas fa-user-shield"></i> ADMIN Portal</h2>
+          <div class="stats-grid" style="margin-bottom:20px;">
+            <div class="stat-box">
+              <strong id="adminTotalUsers">0</strong>
+              <span>Total Registered</span>
+            </div>
+            <div class="stat-box">
+              <strong id="adminTotalPosts">0</strong>
+              <span>Total Posts</span>
+            </div>
+          </div>
+          <h3 class="card-title">User Management & Inspections</h3>
+          <div id="adminUserList"></div>
+        </div>
+      </section>
+
+      <section id="settingsSection" class="hidden">
+        <div class="card">
+          <h2 class="card-title">
+            <i class="fas fa-user-pen"></i>
+            Profile & Settings
+          </h2>
+
+          <label class="small-text">Update Profile Picture:</label>
+          <input id="profileAvatarInput" type="file" accept="image/*">
+
+          <input id="profileName" type="text" placeholder="Full name">
+          <textarea id="profileBio" placeholder="Write a short bio..."></textarea>
+          
+          <div style="margin: 10px 0;">
+            <label><input id="profilePageModeToggle" type="checkbox"> Switch to Campus/Brand Page Mode</label>
+          </div>
+
+          <button id="saveProfileButton" class="primary-btn" type="button">Save Profile</button>
+        </div>
+
+        <div id="campusPageCard" class="card hidden">
+          <h2 class="card-title"><i class="fas fa-bullhorn"></i> Campus & Brand Page Setup</h2>
+          <p class="small-text">Fill out details to establish your official public page badge.</p>
+          <input id="pageTitleInput" type="text" placeholder="Page / Community Name">
+          <textarea id="pageDescriptionInput" type="text" placeholder="Describe your page..."></textarea>
+          <button id="saveCampusPageBtn" class="success-btn" type="button">Activate Page Status</button>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title"><i class="fas fa-link"></i> Unique Profile Link</h2>
+          <p class="small-text">Share your unique profile link with anyone across the web:</p>
+          <input id="uniqueProfileLinkInput" type="text" readonly style="background:var(--soft);">
+          <button class="small-btn primary" onclick="copyProfileLink()">Copy Link</button>
+          
+          <button id="logoutButton" class="danger-btn" type="button" style="margin-top:20px;">Log Out</button>
+        </div>
+      </section>
+    </main>
+
+    <aside class="right-column">
+      <section class="card">
+        <div class="section-heading">
+          <h2 class="card-title"><i class="fas fa-user-group"></i> Find People</h2>
+        </div>
+        <input id="friendSearch" type="search" placeholder="Search users by name...">
+        <div id="friendResults"><p class="small-text">Start typing to search.</p></div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Active Chat Drawer -->
+  <div id="chatBoxModal" class="chat-box-modal hidden">
+    <div class="chat-header">
+      <span id="chatWithTitle">Chat</span>
+      <button onclick="closeChat()" style="background:none;border:0;color:white;font-size:16px;">&times;</button>
+    </div>
+    <div class="chat-body" id="chatMessagesContainer"></div>
+    <div class="chat-footer">
+      <input id="chatInputText" type="text" placeholder="Type a message...">
+      <button class="small-btn primary" onclick="sendChatMessage()">Send</button>
+    </div>
+  </div>
+
+  <!-- Message Chats List Drawer -->
+  <div id="messageChatsListModal" class="chat-box-modal hidden" style="height: 340px;">
+    <div class="chat-header">
+      <span><i class="fas fa-comments"></i> Messages & Chats</span>
+      <button onclick="closeMessageChatsList()" style="background:none;border:0;color:white;font-size:16px;">&times;</button>
+    </div>
+    <div class="chat-body" id="searchedChatsListContainer" style="height: 290px;">
+      <p class="small-text">No active message threads yet.</p>
+    </div>
+  </div>
+
+  <nav id="sideMenu" class="hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+      <h2 class="card-title" style="margin:0;"><i class="fas fa-compass"></i> Menu</h2>
+      <button id="closeMenuButton" style="background:none; border:0; font-size:20px; color:var(--text);"><i class="fas fa-times"></i></button>
+    </div>
+
+    <button class="primary-btn menu-link" data-section="dashboardSection" type="button"><i class="fas fa-house"></i> Home Feed</button>
+    <button class="primary-btn menu-link" data-section="reelsSection" type="button"><i class="fas fa-clapperboard"></i> Reels</button>
+    <button class="primary-btn menu-link" data-section="settingsSection" type="button"><i class="fas fa-gear"></i> Settings</button>
+    <button class="primary-btn" onclick="promptAdminLogin()" type="button" style="background:#7c3aed; margin-top:20px;"><i class="fas fa-user-shield"></i> ADMIN Portal</button>
+  </nav>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    "use strict";
+
+    const STORAGE_KEY = "connectpulse_sa_v7";
+
+    const defaultState = {
+      users: [],
+      posts: [],
+      reels: [],
+      chats: [],
+      searchedContactIds: [],
+      currentUserId: null,
+      darkMode: false
+    };
+
+    let state = loadState();
+    let currentChatUserId = null;
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return { ...defaultState, ...(saved || {}) };
+      } catch {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function currentUser() {
+      return state.users.find(user => user.id === state.currentUserId) || null;
+    }
+
+    function id() {
+      return `${Date.now()}_${Math.random().toString(36).slice(2)}`;
+    }
+
+    function clean(value) {
+      return String(value || "").trim();
+    }
+
+    function fileToDataUrl(fileInput) {
+      return new Promise((resolve) => {
+        if (!fileInput.files || !fileInput.files[0]) {
+          resolve("");
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = e => resolve(e.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      });
+    }
+
+    function avatarFor(user) {
+      if (user?.avatar) return user.avatar;
+      const name = clean(user?.name || "User").slice(0, 1).toUpperCase();
+      return `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=2563eb&color=fff`;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => { toast.classList.remove("show"); }, 2600);
+    }
+
+    function updateUI() {
+      const user = currentUser();
+      const loggedIn = Boolean(user);
+
+      document.getElementById("authView").classList.toggle("hidden", loggedIn);
+      document.getElementById("appView").classList.toggle("hidden", !loggedIn);
+      document.getElementById("menuButton").classList.toggle("hidden", !loggedIn);
+      document.getElementById("themeButton").classList.toggle("hidden", !loggedIn);
+      document.getElementById("messageChatDrawerButton").classList.toggle("hidden", !loggedIn);
+
+      if (!loggedIn) {
+        document.getElementById("sideMenu").classList.add("hidden");
+        return;
+      }
+
+      document.getElementById("welcomeText").textContent = `Welcome, ${user.name}`;
+      document.getElementById("profileName").value = user.name;
+      document.getElementById("profileBio").value = user.bio || "";
+      document.getElementById("profilePageModeToggle").checked = user.isPageMode || false;
+      document.getElementById("campusPageCard").classList.toggle("hidden", !user.isPageMode);
+
+      if (user.isPageMode) {
+        document.getElementById("pageTitleInput").value = user.pageTitle || "";
+        document.getElementById("pageDescriptionInput").value = user.pageDescription || "";
+      }
+
+      const profileLink = `${window.location.origin}${window.location.pathname}?profile=${user.id}`;
+      document.getElementById("uniqueProfileLinkInput").value = profileLink;
+
+      updateStats();
+      renderFeed();
+      renderReels();
+    }
+
+    function updateStats() {
+      const user = currentUser();
+      if (!user) return;
+      const myPosts = state.posts.filter(p => p.userId === user.id).length;
+      document.getElementById("statPosts").textContent = myPosts;
+      document.getElementById("statFollowers").textContent = `${(user.followersCount || 1.2).toFixed(1)}k`;
+      document.getElementById("statFriends").textContent = user.friendsCount || 48;
+    }
+
+    function switchSection(sectionId) {
+      ["dashboardSection", "reelsSection", "settingsSection", "adminSection"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(sectionId).classList.remove("hidden");
+      document.getElementById("sideMenu").classList.add("hidden");
+
+      if (sectionId === "dashboardSection") renderFeed();
+      if (sectionId === "reelsSection") renderReels();
+      if (sectionId === "adminSection") renderAdminPanel();
+    }
+
+    async function register() {
+      const name = clean(document.getElementById("registerName").value);
+      const phone = clean(document.getElementById("registerPhone").value);
+      const password = document.getElementById("registerPassword").value;
+      const avatarInput = document.getElementById("registerAvatar");
+
+      if (!name || !phone || !password) {
+        showToast("Please complete required registration fields.");
+        return;
+      }
+
+      if (state.users.some(u => u.phone === phone)) {
+        showToast("An account with this phone number already exists.");
+        return;
+      }
+
+      const avatar = await fileToDataUrl(avatarInput);
+
+      const user = {
+        id: id(),
+        name,
+        phone,
+        password,
+        avatar,
+        bio: "",
+        verified: false,
+        banned: false,
+        isPageMode: false,
+        pageTitle: "",
+        pageDescription: "",
+        followersCount: 1.0,
+        friendsCount: 12,
+        createdAt: new Date().toISOString()
+      };
+
+      state.users.push(user);
+      state.currentUserId = user.id;
+      saveState();
+
+      updateUI();
+      switchSection("dashboardSection");
+      showToast("Account successfully created!");
+    }
+
+    function login() {
+      const phone = clean(document.getElementById("loginPhone").value);
+      const password = document.getElementById("loginPassword").value;
+      const user = state.users.find(u => u.phone === phone && u.password === password);
+
+      if (!user || user.banned) {
+        showToast("Incorrect credentials or account suspended.");
+        return;
+      }
+
+      state.currentUserId = user.id;
+      saveState();
+      updateUI();
+      switchSection("dashboardSection");
+      showToast(`Welcome back, ${user.name}!`);
+    }
+
+    function logout() {
+      state.currentUserId = null;
+      saveState();
+      updateUI();
+      showToast("Logged out successfully.");
+    }
+
+    async function publishHomePost() {
+      const user = currentUser();
+      const text = clean(document.getElementById("homePostText").value);
+      const mediaInput = document.getElementById("homePostMedia");
+      const mediaUrl = await fileToDataUrl(mediaInput);
+
+      if (!text && !mediaUrl) {
+        showToast("Please include text or media for your post.");
+        return;
+      }
+
+      state.posts.unshift({
+        id: id(),
+        userId: user.id,
+        text,
+        mediaUrl,
+        mediaType: mediaInput.files[0] ? mediaInput.files[0].type.startsWith('video') ? 'video' : 'image' : '',
+        likes: [],
+        comments: [],
+        createdAt: new Date().toLocaleString()
+      });
+
+      document.getElementById("homePostText").value = "";
+      mediaInput.value = "";
+      saveState();
+      renderFeed();
+      updateStats();
+      showToast("Post published successfully!");
+    }
+
+    function renderFeed() {
+      const container = document.getElementById("homeFeedContainer");
+      container.innerHTML = "";
+
+      if (!state.posts.length) {
+        container.innerHTML = `<p class="small-text">No posts available on the feed yet.</p>`;
+        return;
+      }
+
+      state.posts.forEach(post => {
+        const author = state.users.find(u => u.id === post.userId);
+        if (!author) return;
+
+        const profileUrl = `${window.location.origin}${window.location.pathname}?profile=${author.id}`;
+        const div = document.createElement("div");
+        div.className = "feed-post";
+
+        let mediaHtml = "";
+        if (post.mediaUrl) {
+          if (post.mediaType === 'video') {
+            mediaHtml = `<video src="${post.mediaUrl}" controls class="feed-media"></video>`;
+          } else {
+            mediaHtml = `
+              <img src="${post.mediaUrl}" class="feed-media" alt="Post Image">
+              <div style="display:flex; gap:10px; margin-top:5px;">
+                <a href="${post.mediaUrl}" download="media_${post.id}.jpg" class="small-btn primary"><i class="fas fa-download"></i> Save Photo</a>
+                <button class="small-btn secondary" onclick="navigator.clipboard.writeText('${post.mediaUrl}'); showToast('Photo link copied!')"><i class="fas fa-share"></i> Share</button>
+              </div>
+            `;
+          }
+        }
+
+        div.innerHTML = `
+          <div class="post-header">
+            <div class="post-user-info">
+              <img src="${avatarFor(author)}" class="post-avatar" alt="Avatar">
+              <div>
+                <strong style="cursor:pointer;" onclick="navigator.clipboard.writeText('${profileUrl}'); showToast('Copied profile link!')">
+                  ${author.name} ${author.verified ? '<i class="fas fa-check-circle verified-badge"></i>' : ''}
+                  ${author.isPageMode ? `<span class="page-badge">${author.pageTitle || 'Page'}</span>` : ''}
+                </strong>
+                <span class="small-text" style="display:block;">${post.createdAt}</span>
+              </div>
+            </div>
+            <button class="small-btn primary" onclick="openChat('${author.id}')"><i class="fas fa-comment"></i> Chat</button>
+          </div>
+          <p style="margin:10px 0; font-size:14px;">${post.text}</p>
+          ${mediaHtml}
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    async function uploadReel() {
+      const user = currentUser();
+      const input = document.getElementById("reelVideoInput");
+      const caption = clean(document.getElementById("reelCaptionInput").value);
+      const videoUrl = await fileToDataUrl(input);
+
+      if (!videoUrl) {
+        showToast("Please select a video file for your reel.");
+        return;
+      }
+
+      state.reels.unshift({
+        id: id(),
+        userId: user.id,
+        videoUrl,
+        caption,
+        likes: [],
+        subscribers: [],
+        createdAt: new Date().toLocaleString()
+      });
+
+      input.value = "";
+      document.getElementById("reelCaptionInput").value = "";
+      saveState();
+      renderReels();
+      showToast("Reel posted successfully!");
+    }
+
+    function renderReels() {
+      const container = document.getElementById("reelsContainer");
+      container.innerHTML = "";
+
+      if (!state.reels.length) {
+        container.innerHTML = `<p class="small-text">No reels available.</p>`;
+        return;
+      }
+
+      state.reels.forEach(reel => {
+        const author = state.users.find(u => u.id === reel.userId);
+        if (!author) return;
+
+        const card = document.createElement("div");
+        card.className = "reel-card";
+        card.innerHTML = `
+          <video src="${reel.videoUrl}" class="reel-video" loop onclick="this.paused ? this.play() : this.pause()"></video>
+          <div class="reel-overlay">
+            <div>
+              <strong>${author.name}</strong>
+              <p class="small-text" style="color:#fff;">${reel.caption}</p>
+            </div>
+            <div class="reel-actions">
+              <button class="reel-action-btn" onclick="likeReel('${reel.id}')"><i class="fas fa-heart"></i></button>
+              <a href="${reel.videoUrl}" download="reel_${reel.id}.mp4" class="reel-action-btn"><i class="fas fa-download"></i></a>
+              <button class="reel-action-btn" onclick="subscribeUser('${author.id}')"><i class="fas fa-bell"></i></button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function likeReel(reelId) {
+      const reel = state.reels.find(r => r.id === reelId);
+      if (reel) {
+        showToast("Liked reel ❤️");
+      }
+    }
+
+    function subscribeUser(userId) {
+      const targetUser = state.users.find(u => u.id === userId);
+      if (targetUser) {
+        showToast(`Subscribed to ${targetUser.name}!`);
+      }
+    }
+
+    function searchUsers() {
+      const query = clean(document.getElementById("friendSearch").value).toLowerCase();
+      const container = document.getElementById("friendResults");
+      container.innerHTML = "";
+
+      if (query.length < 2) {
+        container.innerHTML = `<p class="small-text">Start typing to search.</p>`;
+        return;
+      }
+
+      const results = state.users.filter(u => u.id !== currentUser().id && u.name.toLowerCase().includes(query));
+
+      if (!results.length) {
+        container.innerHTML = `<p class="small-text">No users found.</p>`;
+        return;
+      }
+
+      results.forEach(user => {
+        const row = document.createElement("div");
+        row.className = "friend-row";
+        row.innerHTML = `
+          <div class="friend-info">
+            <div class="friend-details">
+              <strong>${user.name} ${user.verified ? '<i class="fas fa-check-circle verified-badge"></i>' : ''}</strong>
+              <p class="small-text">Public User</p>
+            </div>
+          </div>
+          <button class="small-btn primary" onclick="openChat('${user.id}')"><i class="fas fa-comment"></i> Message</button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function openChat(targetUserId) {
+      currentChatUserId = targetUserId;
+      const targetUser = state.users.find(u => u.id === targetUserId);
+      document.getElementById("chatWithTitle").textContent = `Chat with ${targetUser?.name || 'User'}`;
+      document.getElementById("chatBoxModal").classList.remove("hidden");
+      renderChatMessages();
+    }
+
+    function closeChat() {
+      document.getElementById("chatBoxModal").classList.add("hidden");
+      currentChatUserId = null;
+    }
+
+    function sendChatMessage() {
+      const text = clean(document.getElementById("chatInputText").value);
+      if (!text || !currentChatUserId) return;
+
+      state.chats.push({
+        id: id(),
+        senderId: currentUser().id,
+        receiverId: currentChatUserId,
+        text,
+        createdAt: new Date().toLocaleTimeString()
+      });
+
+      document.getElementById("chatInputText").value = "";
+      saveState();
+      renderChatMessages();
+    }
+
+    function renderChatMessages() {
+      const container = document.getElementById("chatMessagesContainer");
+      container.innerHTML = "";
+      const uid = currentUser().id;
+
+      const msgs = state.chats.filter(c => 
+        (c.senderId === uid && c.receiverId === currentChatUserId) ||
+        (c.senderId === currentChatUserId && c.receiverId === uid)
+      );
+
+      msgs.forEach(m => {
+        const div = document.createElement("div");
+        div.className = `chat-msg ${m.senderId === uid ? 'me' : 'other'}`;
+        div.textContent = m.text;
+        container.appendChild(div);
+      });
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function copyProfileLink() {
+      const input = document.getElementById("uniqueProfileLinkInput");
+      input.select();
+      navigator.clipboard.writeText(input.value);
+      showToast("Unique profile link copied to clipboard!");
+    }
+
+    function promptAdminLogin() {
+      const pwd = prompt("Enter ADMIN Password:");
+      if (pwd === "ADMIN123") {
+        switchSection("adminSection");
+      } else if (pwd !== null) {
+        showToast("Incorrect Admin Password.");
+      }
+    }
+
+    function renderAdminPanel() {
+      document.getElementById("adminTotalUsers").textContent = state.users.length;
+      document.getElementById("adminTotalPosts").textContent = state.posts.length;
+
+      const container = document.getElementById("adminUserList");
+      container.innerHTML = "";
+
+      state.users.forEach(u => {
+        const row = document.createElement("div");
+        row.className = "friend-row";
+        row.innerHTML = `
+          <div style="display:flex; align-items:center; gap:10px;">
+            <img src="${avatarFor(u)}" style="width:36px; height:36px; border-radius:50%; object-fit:cover;" alt="Pic">
+            <div>
+              <strong>${u.name}</strong> (${u.phone})
+              <span class="small-text" style="display:block;">Registered: ${new Date(u.createdAt).toLocaleDateString()}</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="small-btn ${u.verified ? 'success' : 'primary'}" onclick="toggleVerifyUser('${u.id}')">${u.verified ? 'Verified ✓' : 'Verify'}</button>
+            <button class="small-btn danger" onclick="toggleBanUser('${u.id}')">${u.banned ? 'Unban' : 'Ban'}</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function toggleVerifyUser(userId) {
+      const u = state.users.find(user => user.id === userId);
+      if (u) {
+        u.verified = !u.verified;
+        saveState();
+        renderAdminPanel();
+        showToast("Verification status updated.");
+      }
+    }
+
+    function toggleBanUser(userId) {
+      const u = state.users.find(user => user.id === userId);
+      if (u) {
+        u.banned = !u.banned;
+        saveState();
+        renderAdminPanel();
+        showToast("User ban status updated.");
+      }
+    }
+
+    async function saveProfile() {
+      const user = currentUser();
+      user.name = clean(document.getElementById("profileName").value);
+      user.bio = clean(document.getElementById("profileBio").value);
+      user.isPageMode = document.getElementById("profilePageModeToggle").checked;
+
+      const avatarInput = document.getElementById("profileAvatarInput");
+      const newAvatar = await fileToDataUrl(avatarInput);
+      if (newAvatar) user.avatar = newAvatar;
+
+      saveState();
+      updateUI();
+      showToast("Profile successfully updated.");
+    }
+
+    document.getElementById("saveCampusPageBtn").addEventListener("click", () => {
+      const user = currentUser();
+      user.pageTitle = clean(document.getElementById("pageTitleInput").value);
+      user.pageDescription = clean(document.getElementById("pageDescriptionInput").value);
+      saveState();
+      updateUI();
+      showToast("Campus/Brand Page setup saved successfully!");
+    });
+
+    // Event Bindings
+    document.getElementById("showRegister").addEventListener("click", () => {
+      document.getElementById("loginForm").classList.add("hidden");
+      document.getElementById("registerForm").classList.remove("hidden");
+    });
+    document.getElementById("showLogin").addEventListener("click", () => {
+      document.getElementById("registerForm").classList.add("hidden");
+      document.getElementById("loginForm").classList.remove("hidden");
+    });
+    document.getElementById("registerButton").addEventListener("click", register);
+    document.getElementById("loginButton").addEventListener("click", login);
+    document.getElementById("logoutButton").addEventListener("click", logout);
+    document.getElementById("publishHomePostBtn").addEventListener("click", publishHomePost);
+    document.getElementById("uploadReelBtn").addEventListener("click", uploadReel);
+    document.getElementById("saveProfileButton").addEventListener("click", saveProfile);
+    document.getElementById("friendSearch").addEventListener("input", searchUsers);
+
+    document.getElementById("menuButton").addEventListener("click", () => {
+      document.getElementById("sideMenu").classList.toggle("hidden");
+    });
+    document.getElementById("closeMenuButton").addEventListener("click", () => {
+      document.getElementById("sideMenu").classList.add("hidden");
+    });
+
+    document.querySelectorAll(".menu-link").forEach(btn => {
+      btn.addEventListener("click", () => switchSection(btn.dataset.section));
+    });
+
+    document.getElementById("themeButton").addEventListener("click", () => {
+      state.darkMode = !state.darkMode;
+      document.body.classList.toggle("dark", state.darkMode);
+      saveState();
+    });
+
+    document.body.classList.toggle("dark", state.darkMode);
+    updateUI();
+
+    if (currentUser()) {
+      switchSection("dashboardSection");
+    }
+  </script>
+</body>
+</html>
+    
